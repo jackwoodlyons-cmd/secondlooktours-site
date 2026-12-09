@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Second Look Tours | Floor-plan accurate video tours for GTA listings</title>
+<meta name="description" content="Second Look Tours builds a walkthrough video of your listing from its floor plan and listing photos, plus enhanced photos, delivered in 48 hours. For GTA condo agents.">
+<link rel="canonical" href="https://secondlooktours.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Second Look Tours">
+<meta property="og:description" content="Floor-plan accurate video tours and enhanced photos for GTA listings, delivered in 48 hours. No site visit.">
+<meta property="og:url" content="https://secondlooktours.com/">
+<meta name="theme-color" content="#13314F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --navy:#13314F; --navy-deep:#0C2238; --brass:#A9823A; --green:#2F6B4F;
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#13253A; --muted:#55626F; --line:#E2DFD8; --soft:#F8F4EC;
+  --band:#FFFFFF; --band-ink:#13253A; --band-muted:#55626F; color-scheme:light; --btn:#13314F; --btn-ink:#FFFFFF;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.label{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);text-decoration:none;font:600 15px var(--sans);letter-spacing:.01em;padding:14px 26px;border:1px solid var(--btn);border-radius:2px;cursor:pointer}
+.btn:hover{filter:brightness(1.15)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.line:hover{border-color:var(--ink);filter:none}
+/* top bar + nav */
+.topbar{background:var(--navy-deep);color:#C9D4DF;font-size:13px}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding-block:9px}
+.topbar a{text-decoration:none}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font:600 21px/1 var(--serif);letter-spacing:-.01em}
+.brand small{display:block;font:600 10px/1 var(--sans);letter-spacing:.32em;color:var(--muted);margin-top:5px}
+.links{display:flex;gap:28px;font-size:14px;font-weight:500}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding-block:56px 64px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(36px,4.8vw,58px);margin-top:18px}
+.lede{font-size:18px;color:var(--muted);margin-top:22px;max-width:33em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.facts div{padding:18px 32px 0 0;margin-right:32px;font-size:13px;color:var(--muted)}
+.facts div+div{border-left:1px solid var(--line);padding-left:32px}
+.facts b{display:block;font:600 26px/1.1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums;margin-bottom:4px}
+.plan{background:var(--surface);border:1px solid var(--line);padding:28px}
+.plan svg{display:block;width:100%;height:auto}
+.plan figcaption{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:13px;color:var(--muted)}
+.plan .wall{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:square}
+.plan .thin{fill:none;stroke:var(--ink);stroke-width:1.2}
+.plan .room{font:600 8.5px var(--sans);letter-spacing:.12em;fill:var(--muted)}
+.plan .path{fill:none;stroke:var(--brass);stroke-width:2;stroke-dasharray:5 5}
+.plan .stop{fill:var(--surface);stroke:var(--brass);stroke-width:2}
+.plan .cam{fill:var(--brass)}
+/* sections */
+section{padding-block:96px}
+/* demo video */
+.demo{background:var(--navy);color:#FFFFFF;padding-block:64px 72px}
+.demo .sec-head{margin-bottom:32px}
+.demo .label{color:#9FC3E6}
+.demo .sec-head p{color:#C9D4DF}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--navy-deep);border:1px solid #2F5479}
+.demo .cap{margin-top:12px;font-size:13px;color:#C9D4DF}
+.alt{background:var(--soft)}
+.sec-head{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:end;margin-bottom:52px}
+.sec-head>*{min-width:0}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);margin-top:12px}
+.sec-head p{color:var(--muted);font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.step{padding:26px 26px 0 0;min-width:0}
+.step+.step{border-left:1px solid var(--line);padding-left:26px}
+.step .n{font:500 40px/1 var(--serif);color:var(--brass)}
+.step h3{font-size:20px;margin-top:18px}
+.step p{color:var(--muted);font-size:15px;margin-top:8px}
+.step .t{display:block;margin-top:14px;font-size:13px;font-weight:600;color:var(--ink)}
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+.compare{width:100%;border-collapse:collapse;font-size:15px;min-width:620px}
+.compare th,.compare td{padding:18px 22px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.compare thead th{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.compare th[scope=row]{font-weight:600;width:22%}
+.compare td{color:var(--muted)}
+.compare .us{color:var(--ink);font-weight:500;background:color-mix(in srgb,var(--brass) 7%,transparent);border-left:2px solid var(--brass)}
+.compare thead .us{color:var(--brass)}
+.compare tr:last-child>*{border-bottom:0}
+.src{font-size:12px;color:var(--muted);margin-top:12px}
+/* pricing */
+.offer{display:grid;grid-template-columns:1fr 1.15fr;border:1px solid var(--line);background:var(--surface)}
+.offer>*{min-width:0}
+.offer .left{padding:44px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.offer h3{font-size:26px}
+.price{font:600 64px/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.02em}
+.price small{font:500 15px var(--sans);color:var(--muted);letter-spacing:0;margin-left:6px}
+.first{border-left:2px solid var(--brass);padding:4px 0 4px 14px;font-size:15px}
+.first b{font-weight:600}
+.offer .left .foot{margin-top:auto;font-size:13px;color:var(--muted)}
+.offer ul{list-style:none;margin:0;padding:44px;display:grid;gap:0;align-content:start}
+.offer li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.offer li:last-child{border-bottom:0}
+.offer li svg{flex:none;margin-top:4px}
+.guar{display:flex;gap:14px;align-items:flex-start;margin-top:20px;padding:20px 24px;border:1px solid var(--line);background:var(--surface);font-size:15px;color:var(--muted)}
+.guar b{color:var(--ink)}
+.note{margin-top:14px;font-size:13px;color:var(--muted)}
+/* accuracy band */
+.band{background:var(--band);color:var(--band-ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band .sec-head p{color:var(--band-muted)}
+.band .label{color:var(--brass)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
+.rules>div{padding:28px 32px 0 0;min-width:0}
+.rules>div+div{border-left:1px solid var(--line);padding-left:32px}
+.rules h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--band-muted)}
+.rules ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.rules li{padding-left:22px;position:relative;color:var(--band-ink)}
+.rules li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--brass)}
+/* faq */
+.faq{border-top:1px solid var(--ink);max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 19px/1.35 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/1 var(--sans);color:var(--brass);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 40px 24px 0;max-width:46em}
+/* contact */
+.contact{display:grid;grid-template-columns:1.4fr .8fr;gap:0;border:1px solid var(--line);background:var(--surface)}
+.contact>*{min-width:0}
+.contact .main{padding:48px}
+.contact h2{font-size:clamp(28px,3vw,36px);margin-top:12px}
+.contact .main>p{color:var(--muted);margin-top:12px}
+.contact aside{padding:48px;border-left:1px solid var(--line);background:var(--soft);display:grid;gap:12px;align-content:start}
+.contact aside a{font-weight:600;text-decoration:none}
+.contact aside a:hover{text-decoration:underline}
+.contact aside p{font-size:14px;color:var(--muted)}
+.form{display:grid;gap:16px;margin-top:28px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.form input,.form textarea{font:400 15px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:12px 14px;width:100%}
+.form textarea{min-height:96px;resize:vertical}
+.form .small{font-size:12px;color:var(--muted)}
+footer{padding-block:36px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--line)}
+footer p{max-width:60em}
+@media (max-width:900px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr;gap:48px;padding-block:48px 64px}
+  .sec-head{grid-template-columns:1fr;gap:12px}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){border-left:0;padding-left:0}
+  .step{padding-bottom:28px}
+  .offer,.contact{grid-template-columns:1fr}
+  .offer .left{border-right:0;border-bottom:1px solid var(--line)}
+  .contact aside{border-left:0;border-top:1px solid var(--line)}
+  .rules{grid-template-columns:1fr}
+  .rules>div+div{border-left:0;padding-left:0}
+  section{padding-block:72px}
+  .demo{padding-block:48px 56px}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .step+.step{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .facts div{padding-right:12px;margin-right:12px}
+  .facts div+div{padding-left:12px}
+  .facts b{font-size:21px}
+  .offer .left,.offer ul,.contact .main,.contact aside{padding:28px 22px}
+  .form .row{grid-template-columns:1fr}
+  .nav .btn{display:none}
+  .price{font-size:52px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><span>Ontario owned and operated · Serving the GTA</span><span><a href="tel:+16134515767">613-451-5767</a> &nbsp;·&nbsp; <a href="mailto:jack@secondlooktours.com">jack@secondlooktours.com</a></span></div></div>
+
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Second Look Tours home">
+      <svg width="44" height="38" viewBox="0 0 52 44" aria-hidden="true"><path d="M4 26 22 10 40 26" fill="none" stroke="#A9823A" stroke-width="3.2" stroke-linecap="square"/><path d="M12 34 30 18 48 34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/><path d="M18 40H42" stroke="currentColor" stroke-width="3.2"/></svg>
+      <span><b>Second Look</b><small>TOURS</small></span>
+    </a>
+    <div class="links"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#accuracy">Accuracy</a><a href="#faq">FAQ</a></div>
+    <a class="btn" href="#contact">Request a sample</a>
+  </nav>
+</div>
+
+<header class="wrap hero" id="top">
+  <div>
+    <div class="label">For GTA condo listing agents</div>
+    <h1>A walkthrough video of your listing, built from the floor plan.</h1>
+    <p class="lede">We model the unit from its floor plan, match it to your listing photos, and enhance the photos themselves. Buyers get a clear sense of the space before they book a showing. No reshoot and no site visit.</p>
+    <div class="cta">
+      <a class="btn" href="#contact">Request a free sample</a>
+      <a class="btn line" href="#demo">Watch the demo</a>
+    </div>
+    <div class="facts">
+      <div><b>48 hrs</b>to delivery</div>
+      <div><b>$299</b>per listing</div>
+      <div><b>0</b>site visits</div>
+    </div>
+  </div>
+  <figure class="plan" style="margin:0" aria-label="Line drawing of a condo floor plan with the walkthrough camera path marked">
+    <svg viewBox="0 0 400 300" aria-hidden="true">
+      <path class="wall" d="M20 20H380V280H20Z"/>
+      <path class="wall" d="M170 20V120M170 160V200M20 200H120M160 200H250M250 200V280M290 120H380M250 120V200M250 120H260M290 120H300"/>
+      <path class="thin" d="M120 200a40 40 0 0 1 40 -40M170 120a40 40 0 0 1 40 40M260 120a30 30 0 0 0 30 30"/>
+      <path class="thin" d="M380 60V100M300 20H350M60 20H120M20 230V260"/>
+      <text class="room" x="40" y="48">LIVING</text>
+      <text class="room" x="196" y="48">KITCHEN · DINING</text>
+      <text class="room" x="300" y="268">BEDROOM</text>
+      <text class="room" x="34" y="270">FOYER</text>
+      <path class="path" d="M60 245C100 235 135 222 140 200C145 175 110 150 85 120M85 120C120 135 150 142 175 140C220 138 260 100 300 75M300 75C285 95 276 108 275 125C274 160 300 190 322 215"/>
+      <circle class="stop" cx="60" cy="245" r="5"/><circle class="stop" cx="85" cy="120" r="5"/><circle class="stop" cx="300" cy="75" r="5"/><circle class="stop" cx="322" cy="215" r="5"/>
+      
+    </svg>
+    <figcaption><span>Every tour follows the real floor plan</span><span>Illustration</span></figcaption>
+  </figure>
+</header>
+
+<section id="demo" class="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="label">Watch the demo</div><h2>This tour was built from a floor plan</h2></div>
+      <p>No camera crew and no site visit. Walk through the kitchen and living area of a sample condo.</p>
+    </div>
+    <video controls muted loop playsinline autoplay preload="metadata" width="1920" height="1080" poster="walkthrough-demo-poster.jpg" aria-label="Sample condo walkthrough video"><source src="walkthrough-demo.mp4" type="video/mp4"></video>
+    <p class="cap">AI-generated visualization, for illustration. Finishes and furnishings may differ from the actual unit.</p>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="label">How it works</div><h2>Four steps, all from our desk</h2></div>
+      <p>You send what's already on the MLS. We handle everything else and send it back for your approval before anything goes live.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Send photos and plan</h3><p>Full-size listing photos and the floor plan. For newer condos we can find the builder's suite plan for you to confirm.</p><span class="t">About 2 minutes</span></div>
+      <div class="step"><div class="n">02</div><h3>Sign one page</h3><p>A short permission form confirming the photos are yours to use and that nothing goes live without your approval.</p><span class="t">About 1 minute</span></div>
+      <div class="step"><div class="n">03</div><h3>We build the tour</h3><p>We model the unit from the floor plan and match it to your photos, so every wall, door and window is where it really is.</p><span class="t">Within 48 hours</span></div>
+      <div class="step"><div class="n">04</div><h3>Review and approve</h3><p>You get a preview of the video and photos. Request changes, approve, and receive the full-quality files.</p><span class="t">One revision included</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="label">Why agents use us</div><h2>A video tour without booking a videographer</h2></div>
+      <p>Your listing already has photos and a plan. We turn them into a tour, so you skip the shoot, the scheduling and most of the cost.</p>
+    </div>
+    <div class="cmp-wrap">
+    <table class="compare">
+      <thead><tr><th></th><th class="us">Second Look Tours</th><th>Typical GTA videographer</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Price</th><td class="us">$299 for video and enhanced photos</td><td>About $400 to $700 with photos</td></tr>
+        <tr><th scope="row">Site visit</th><td class="us">None</td><td>A booked shoot at the property</td></tr>
+        <tr><th scope="row">Seller disruption</th><td class="us">None</td><td>Home prepared, sellers out for the shoot</td></tr>
+        <tr><th scope="row">Turnaround</th><td class="us">Within 48 hours</td><td>Shoot date plus about 1 business day</td></tr>
+        <tr><th scope="row">Best for</th><td class="us">Live listings that need fresh attention</td><td>New listings before launch</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src">Videographer figures are typical published 2026 GTA package prices for condos and smaller homes.</p>
+  </div>
+</section>
+
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="label">Pricing</div><h2>One bundle, one price</h2></div>
+      <p>Everything a listing needs for a relaunch, in Canadian dollars. Your first order is 25% off.</p>
+    </div>
+    <div class="offer">
+      <div class="left">
+        <h3>Listing Relaunch Bundle</h3>
+        <div class="price">$299<small>per listing</small></div>
+        <p class="first"><b>First order: $224.</b> 25% off, applied automatically.</p>
+        <a class="btn" href="#contact" style="align-self:flex-start">Request a free sample</a>
+        <p class="foot">Delivered within 48 hours. Prices exclude HST where it applies.</p>
+      </div>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="var(--green)" stroke-width="2"/></svg>Walkthrough video built from your floor plan and matched to your photos</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="var(--green)" stroke-width="2"/></svg>Up to 25 listing photos professionally enhanced</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="var(--green)" stroke-width="2"/></svg>Even lighting, true colour, straight lines and clear skies</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="var(--green)" stroke-width="2"/></svg>Virtual staging for empty rooms</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="var(--green)" stroke-width="2"/></svg>HD video ready for the MLS, YouTube and social</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="var(--green)" stroke-width="2"/></svg>Preview first, one round of revisions included</li>
+      </ul>
+    </div>
+    <div class="guar"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 3 4.5v5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9v-5l-7-3Z" fill="none" stroke="var(--green)" stroke-width="1.5"/><path d="m6.5 10 2.4 2.4 4.6-4.8" fill="none" stroke="var(--green)" stroke-width="1.6"/></svg><p><b>Approve before you pay.</b> You review a watermarked preview first and only pay once you're happy with it. If we miss the 48 hour window, you pay half.</p></div>
+  </div>
+</section>
+
+<section class="band" id="accuracy">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="label">Accuracy</div><h2>Built to keep your advertising accurate</h2></div>
+      <p>AI tools can invent rooms and windows. We build every tour from the real floor plan so the layout is right, and nothing goes out until you approve it.</p>
+    </div>
+    <div class="rules">
+      <div>
+        <h3>What we always do</h3>
+        <ul>
+          <li>Build the layout from your floor plan, never from guesswork</li>
+          <li>Match finishes and colours to your listing photos</li>
+          <li>Check every clip against the photos and plan before delivery</li>
+          <li>Wait for your written approval before anything is posted</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What we never do</h3>
+        <ul>
+          <li>Add rooms, finishes or views that aren't there</li>
+          <li>Change the size or layout of a space</li>
+          <li>Show people or personal details from the photos</li>
+          <li>Post your video anywhere without your okay</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="label">FAQ</div><h2>Questions agents ask</h2></div>
+      <p>Anything else, call or email and you'll get a straight answer.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Do you need to visit the unit?</summary><p>No. Everything is made from your floor plan and the photos you've already published. That's why it's fast and why the price is a fraction of a videographer's.</p></details>
+      <details><summary>What if I don't have a floor plan?</summary><p>The plan is what keeps the tour accurate, so we need one. For condos built in the last 15 years or so, we can usually find the builder's published plan for your suite type, and you confirm it matches. For older units, a simple sketch with room sizes works.</p></details>
+      <details><summary>Who owns the video?</summary><p>You can use it to market that listing anywhere you like. We only show it in our portfolio if you give us permission.</p></details>
+      <details><summary>Is it allowed under RECO's rules?</summary><p>RECO expects AI-made advertising to be accurate and not misleading, and you're responsible for your ads. We build from your real floor plan, never add or remove features, and get your approval first. We can add an AI disclosure to the video if you'd like one.</p></details>
+      <details><summary>What does the photo enhancement change?</summary><p>Lighting, colour, straight vertical lines, sharper detail and a clear sky outside. Empty rooms can be virtually staged so buyers can picture the space, and you get the unstaged original too. We never hide defects or change the home's finishes, windows or layout.</p></details>
+      <details><summary>How many photos do you need?</summary><p>Twelve or more MLS-quality photos give the best result, along with the floor plan.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap">
+    <div class="contact">
+      <div class="main">
+        <div class="label">Free sample</div>
+        <h2>See a finished tour before you decide</h2>
+        <p>Leave your email or phone number and we'll send you a finished sample walkthrough, usually the same day. No obligation.</p>
+        <form class="form" id="sample-form">
+          <div class="row">
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Email or phone<input name="contact" autocomplete="email" required></label>
+          </div>
+          <label>A listing you'd want a tour for (optional)<input name="listing"></label>
+          <label>Anything we should know (optional)<textarea name="notes"></textarea></label>
+          <div><button class="btn" type="submit">Send me the sample</button></div>
+          <p class="small">This opens your email app with the details filled in, so it comes straight to us.</p>
+        </form>
+      </div>
+      <aside>
+        <div class="label">Contact</div>
+        <a href="tel:+16134515767">613-451-5767</a>
+        <a href="mailto:jack@secondlooktours.com">jack@secondlooktours.com</a>
+        <p>Ontario owned and operated. Serving agents across the Greater Toronto Area.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer><span>© <span id="yr">2026</span> Second Look Tours · <a href="privacy.html">Privacy</a></span><p>Videos are visualizations based on the floor plan and listing photos and are for illustration. Buyers should book a showing to view the property.</p></footer>
+</div>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('sample-form').addEventListener('submit',function(e){
+  e.preventDefault();var f=new FormData(this);
+  var body='Name: '+f.get('name')+'\nEmail or phone: '+f.get('contact')+'\nListing: '+f.get('listing')+'\n\n'+f.get('notes');
+  location.href='mailto:jack@secondlooktours.com?subject='+encodeURIComponent('Sample tour request from '+f.get('name'))+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
