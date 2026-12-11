@@ -150,6 +150,20 @@ details p{color:var(--muted);padding:0 40px 24px 0;max-width:46em}
 .form .small{font-size:12px;color:var(--muted)}
 footer{padding-block:36px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--line)}
 footer p{max-width:60em}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.svc>div{padding:26px 26px 26px 0;border-bottom:1px solid var(--line);min-width:0}
+.svc>div:not(:nth-child(3n+1)){border-left:1px solid var(--line);padding-left:26px}
+.svc h3{font-size:20px}
+.svc p{color:var(--muted);font-size:15px;margin-top:8px}
+.svc .t{display:block;margin-top:14px;font-size:13px;font-weight:600;color:var(--ink)}
+.soon{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);border:1px solid var(--brass);padding:2px 8px;margin-left:8px;vertical-align:middle}
+.ptiers{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px;border:1px solid var(--line)}
+.ptiers>div{padding:22px 26px}.ptiers>div+div{border-left:1px solid var(--line)}
+.ptiers .pl{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--brass)}
+.ptiers .pp{font:500 40px/1.1 var(--serif);color:var(--ink);margin-top:6px}
+.ptiers p{color:var(--muted);font-size:15px;margin-top:6px}
+.svc-note{color:var(--muted);font-size:14px;margin-top:22px;max-width:60em}
+@media (max-width:900px){.ptiers{grid-template-columns:1fr}.ptiers>div+div{border-left:0;border-top:1px solid var(--line)}.svc{grid-template-columns:1fr}.svc>div:not(:nth-child(3n+1)){border-left:0;padding-left:0}}
 @media (max-width:900px){
   .links{display:none}
   .hero{grid-template-columns:1fr;gap:48px;padding-block:48px 64px}
@@ -189,7 +203,7 @@ footer p{max-width:60em}
       <svg width="44" height="38" viewBox="0 0 52 44" aria-hidden="true"><path d="M4 26 22 10 40 26" fill="none" stroke="#A9823A" stroke-width="3.2" stroke-linecap="square"/><path d="M12 34 30 18 48 34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/><path d="M18 40H42" stroke="currentColor" stroke-width="3.2"/></svg>
       <span><b>Second Look</b><small>TOURS</small></span>
     </a>
-    <div class="links"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#accuracy">Accuracy</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#services">Photo services</a><a href="#pricing">Pricing</a><a href="#accuracy">Accuracy</a><a href="#faq">FAQ</a></div>
     <a class="btn" href="#contact">Request a sample</a>
   </nav>
 </div>
@@ -275,10 +289,32 @@ footer p{max-width:60em}
   </div>
 </section>
 
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="label">Photo services</div><h2>More from the photos you already have</h2></div>
+      <p>Order photo editing on its own or with a walkthrough. Every edited photo comes back to you for approval first, and we never hide defects or change what the property actually has.</p>
+    </div>
+    <div class="svc">
+      <div><h3>Virtual staging</h3><p>Furnish empty rooms or restyle dated furniture, so buyers can picture living there.</p></div>
+      <div><h3>Decluttering</h3><p>Remove clutter, personal items, cords and parked cars. Walls, floors, fixtures and views stay exactly as they are.</p></div>
+      <div><h3>Photo fixes</h3><p>Blue skies, brighter dark rooms, true colour, straight vertical lines and distracting reflections removed.</p></div>
+      <div><h3>Renovation ideas</h3><p>Show buyers what a room could look like with new cabinets, floors or paint. Delivered as separate idea images, never as the listing photo.</p></div>
+      <div><h3>Marketing graphics</h3><p>“Just Listed”, “Price Improved” or open house text on your best photo, ready for social.</p></div>
+      <div><h3>Something else?</h3><p>Tell us what you want changed in a photo. If it keeps the property accurate, we can usually do it.</p></div>
+    </div>
+    <div class="ptiers">
+      <div><div class="pl">Per photo</div><div class="pp">$15</div><p>Any of the edits above, one photo at a time.</p></div>
+      <div><div class="pl">Full property</div><div class="pp">$180</div><p>Up to 25 photos, any mix of edits, including staging for every empty room.</p></div>
+    </div>
+    <p class="svc-note"><strong>Want the video too?</strong> Add the walkthrough within 14 days for $119 more, and the full $180 counts toward the $299 bundle.</p>
+  </div>
+</section>
+
 <section id="pricing" class="alt">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="label">Pricing</div><h2>One bundle, one price</h2></div>
+      <div><div class="label">Pricing</div><h2>The full relaunch bundle</h2></div>
       <p>Everything a listing needs for a relaunch, in Canadian dollars. Your first order is 25% off.</p>
     </div>
     <div class="offer">
